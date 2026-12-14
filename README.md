@@ -540,6 +540,24 @@ voice.release();
 `voice.functions`, `voice.realtime`, and `voice.speech` are the upstream compositions; `voice.chat`
 orchestrates them.
 
+`voice.chat` (a `VoiceChat`, also exported from `/composition`) has these members:
+
+| Member | Purpose |
+|---|---|
+| `setInput('realtime' \| 'browser')` / `setOutput('realtime' \| 'browser' \| 'text')` | Where speech is recognized and where replies go. `browser` input with `realtime` output is refused by `start()` |
+| `setAllowInterruptions(allow)` | Let speech during a reply cancel it |
+| `setCoffeeBreak({talkSeconds, breakSeconds, autoResume})` | Forced coffee break. `talkSeconds` 0 turns it off; `breakSeconds` 0 keeps the break until `endBreak()`; negative or non-numeric values throw |
+| `settings` | The current input, output, interruption flag and coffee break settings |
+| `start()` / `end()` / `isActive` | Conversation lifecycle |
+| `sendText(text)` | Send text to the AI |
+| `status` | `idle`, `connecting`, `listening`, `thinking`, `speaking` or `break` |
+| `userText` / `replyText` | The last thing the user said and the last AI reply |
+| `takeBreak()` / `endBreak()` / `isOnBreak` / `breakSecondsLeft()` | Control and read the coffee break |
+| `subscribe(listener)` | Events `status`, `userSaid`, `reply`, `breakStart`, `breakEnd` and `error`; returns an unsubscribe function |
+| `release()` | End the conversation and detach listeners |
+
+`createVoiceChat` also accepts `realtimeOptions` (passed to the Realtime composition), `realtime`, `speech` and `functions` (substitute the upstream compositions), and `now`, `setTimer` and `clearTimer` (replace the clock, for tests).
+
 ## Compatibility
 
 | Identifier | Value | Stability |
