@@ -73,7 +73,7 @@ Built from the composition APIs of [`@kubohiroya/turbowarp-openai-realtime-api`]
 ### npm package
 
 ```bash
-pnpm add --save-exact @kubohiroya/turbowarp-voice-chat@0.6.1
+pnpm add --save-exact @kubohiroya/turbowarp-voice-chat@0.6.2
 ```
 
 Standalone bundle:
@@ -141,7 +141,7 @@ verifies them offline on every later `check` and `build`. After installing a new
 update the pin and rebuild:
 
 ```bash
-pnpm add --save-exact @kubohiroya/turbowarp-voice-chat@0.6.1
+pnpm add --save-exact @kubohiroya/turbowarp-voice-chat@0.6.2
 sb3-toolchain extensions update app kubohiroyavoicechat --yes
 sb3-toolchain check app
 sb3-toolchain build app --output dist/project.sb3
