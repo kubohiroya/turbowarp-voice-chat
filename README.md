@@ -14,9 +14,9 @@ A TurboWarp extension for talking with an AI by voice. It combines the OpenAI Re
 
 ## Minimal sample
 
-[Open in TurboWarp Editor](https://turbowarp.org/editor?project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-voice-chat%2Fsamples%2Fone-turn-voice-chat.sb3) · [Download SB3](https://kubohiroya.github.io/turbowarp-voice-chat/samples/one-turn-voice-chat.sb3)
+[Open in TurboWarp Plus Editor](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-voice-chat%2Fsamples%2Fone-turn-voice-chat.sb3) · [Download SB3](https://kubohiroya.github.io/turbowarp-voice-chat/samples/one-turn-voice-chat.sb3)
 
-1. Open the sample, enable **Run without sandbox**, and allow the bundled extension. Green flag only resets local state.
+1. Open the demo and click the green flag. It only resets local state.
 2. Run your localhost relay, configure the provider there, then click **Configure**. Enter its loopback origin, then the eight-digit one-time pairing code. Never enter an API key. At the final prompt, press Enter with an empty answer to clear the entered code.
 3. Confirm **Relay paired = true**, then click **Start**. This explicitly requests microphone access and sends your voice to the AI. The reply is text only; after one reply the session ends, or after 30 seconds. No speech playback is enabled.
 4. Click **Stop / Clear** to end the session and clear settings/results. Before saving or sharing, complete the empty-answer prompt and clear; reopening the original sample also restores blank input values.
