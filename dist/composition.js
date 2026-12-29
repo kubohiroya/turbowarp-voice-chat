@@ -252,10 +252,13 @@ function messageOf(error) {
 * Wires one shared set of named functions into the Realtime composition (as tools) and combines it
 * with Web Speech. Importing this module does not register a TurboWarp extension.
 */
+/** The AI waits for the result of a function it calls, so a function that never returns must fail. */
+var FUNCTION_TIMEOUT_MS = 3e4;
 function createVoiceChat(options) {
 	const functions = options.functions ?? createNamedFunctions({
 		runtime: options.runtime,
-		functionHatOpcode: options.functionHatOpcode
+		functionHatOpcode: options.functionHatOpcode,
+		timeoutMs: FUNCTION_TIMEOUT_MS
 	});
 	const realtime = options.realtime ?? createRealtimeComposition({
 		...options.realtimeOptions,

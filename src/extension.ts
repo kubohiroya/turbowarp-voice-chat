@@ -4,7 +4,8 @@ import {
   readArgumentPath,
   toScratchValue,
   type BlockUtilityLike,
-  type RuntimeLike
+  type RuntimeLike,
+  type RuntimeThread
 } from '@kubohiroya/turbowarp-named-functions/composition';
 import type {UsageTotals} from '@kubohiroya/turbowarp-openai-realtime-api/composition';
 import {extensionConfig} from './config';
@@ -45,7 +46,12 @@ export const HATS = {
   breakEnds: hat('whenBreakEnds')
 } as const;
 
-export type VoiceChatExtensionDependencies = Omit<VoiceChatCompositionOptions, 'functionHatOpcode'>;
+/** The VM runtime, with what this extension needs to start its own hats. */
+export type ExtensionRuntime = RuntimeLike & {startHats(opcode: string): RuntimeThread[]};
+
+export type VoiceChatExtensionDependencies = Omit<VoiceChatCompositionOptions, 'functionHatOpcode' | 'runtime'> & {
+  runtime: ExtensionRuntime;
+};
 
 type Args = Record<string, unknown>;
 type Util = BlockUtilityLike & {stopThisScript?: () => void};
@@ -70,7 +76,7 @@ export class VoiceChatExtension implements TurboWarpExtension {
   private lastErrorMessage = '';
   private readonly voice: VoiceChatComposition;
 
-  public constructor(deps: VoiceChatExtensionDependencies & {runtime: RuntimeLike}) {
+  public constructor(deps: VoiceChatExtensionDependencies) {
     this.fixedEditorRuntime = deps.runtime;
     this.voice = createVoiceChat({...deps, functionHatOpcode: DEFINE_FUNCTION_OPCODE});
     const {runtime} = deps;

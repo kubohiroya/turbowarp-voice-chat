@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@kubohiroya/turbowarp-named-functions':
-        specifier: '>=0.6.2 <0.20.0'
-        version: 0.19.0
+        specifier: '>=0.6.2 <0.26.0'
+        version: 0.25.0
       '@kubohiroya/turbowarp-openai-realtime-api':
-        specifier: ^0.7.4
-        version: 0.7.4
+        specifier: ^0.7.5
+        version: 0.7.5
       '@kubohiroya/turbowarp-web-speech':
         specifier: ^0.6.1
         version: 0.6.1
@@ -297,12 +297,12 @@ packages:
     resolution: {integrity: sha512-wVfguUWhAeMu3mDQCURSHGILdq6YN9CnkCISokbUV26c13FP0Y/Q30sMPs/ktrndIXIpVWlJu+KG9RzB7ydGPA==}
     engines: {node: '>=24'}
 
-  '@kubohiroya/turbowarp-named-functions@0.19.0':
-    resolution: {integrity: sha512-6e8n8OAXyxcG52gFPd+FUXBIZBBjFEJczIPv5ZnrrO66Wo7uYvHpUvNngpBmDKLXXIePb55v9pBEdAldMY56mA==}
+  '@kubohiroya/turbowarp-named-functions@0.25.0':
+    resolution: {integrity: sha512-R0mddOgeJv14ANGMWoTbjlzl9VrKvpNEMOcvANYLsEYtfq6KP7bv5o/peEenDkMHcPS/327QtWFYvAVMxoMC9A==}
     engines: {node: '>=24'}
 
-  '@kubohiroya/turbowarp-openai-realtime-api@0.7.4':
-    resolution: {integrity: sha512-akWnzAau3Pt8I/j7da27MnSKJG6/sp+AtebQZEwXJTIhUQ7cVcAcHcmb2eNAfM00nTZAnPBZN8Xjj4kflLWNUA==}
+  '@kubohiroya/turbowarp-openai-realtime-api@0.7.5':
+    resolution: {integrity: sha512-82TRsDEdFx8Z1PlPAYvhQvfSHWCVnbJh1uUiBobwBd/efnhcqaCVfe7p0lUwXeIAiE+PRnHFSubbHqYGAcWcdA==}
     engines: {node: '>=24'}
 
   '@kubohiroya/turbowarp-web-speech@0.6.1':
@@ -1387,11 +1387,11 @@ snapshots:
 
   '@kubohiroya/turbowarp-extension-manifest@0.10.0': {}
 
-  '@kubohiroya/turbowarp-named-functions@0.19.0': {}
+  '@kubohiroya/turbowarp-named-functions@0.25.0': {}
 
-  '@kubohiroya/turbowarp-openai-realtime-api@0.7.4':
+  '@kubohiroya/turbowarp-openai-realtime-api@0.7.5':
     dependencies:
-      '@kubohiroya/turbowarp-named-functions': 0.19.0
+      '@kubohiroya/turbowarp-named-functions': 0.25.0
 
   '@kubohiroya/turbowarp-web-speech@0.6.1': {}
 
