@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/turbowarp-voice-chat",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "description": "Voice chat with an AI for TurboWarp: combines OpenAI Realtime, browser speech, named functions as tools, and a forced coffee break.",
   "author": {
     "name": "Hiroya Kubo",
@@ -95,6 +95,11 @@
     "sourceState": "local-release-overlay"
   },
   "turbowarpExtension": {
+    "catalog": [
+      {
+        "artifact": "dist/turbowarp-voice-chat.js"
+      }
+    ],
     "resourceDeclaration": {
       "schemaVersion": 1,
       "resources": [
