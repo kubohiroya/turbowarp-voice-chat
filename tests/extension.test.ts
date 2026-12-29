@@ -70,6 +70,29 @@ describe('VoiceChatExtension', () => {
     }
   });
 
+  it('tells the AI that a function timed out after 30 seconds', async () => {
+    const {extension, runtime, transport} = setup();
+    await extension.pairRelay({CODE: '12345678'});
+    extension.setSpeechInput({INPUT: 'browser'});
+    extension.setSpeechOutput({OUTPUT: 'browser'});
+    await extension.startConversation();
+    vi.useFakeTimers();
+    try {
+      transport.options?.onEvent({
+        type: 'response.done',
+        response: {output: [{type: 'function_call', name: 'get_score', call_id: 'c1', arguments: '{}'}]}
+      });
+      const answers = () => transport.sent.filter((event) => event.type === 'conversation.item.create');
+      await vi.advanceTimersByTimeAsync(29_999);
+      expect(runtime.startedScripts).toHaveLength(1);
+      expect(answers()).toEqual([]);
+      await vi.advanceTimersByTimeAsync(1);
+      expect((answers()[0]?.item as {output: string}).output).toContain('timed out');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('runs a browser-speech conversation with the voice-chat function hats as tools', async () => {
     const {extension, runtime, transport, requests, current, synthesis} = setup();
     await extension.pairRelay({CODE: '12345678'});
@@ -94,8 +117,10 @@ describe('VoiceChatExtension', () => {
       response: {output: [{type: 'function_call', name: 'get_score', call_id: 'c1', arguments: '{}'}]}
     });
     await flush();
-    // The VM runs the started hat's script; the thread's top block is the hat.
-    const thread = runtime.spawnThread('hat0');
+    // The VM runs the started script; the thread's top block is the hat.
+    const [thread] = runtime.startedScripts;
+    expect(thread?.topBlock).toBe('hat0');
+    if (!thread) return;
     expect(extension.defineFunction({NAME: 'get_score'}, {thread})).toBe(true);
     extension.returnValue({VALUE: '{"score":42}'}, {thread});
     await flush();

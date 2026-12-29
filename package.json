@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/turbowarp-voice-chat",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "description": "Voice chat with an AI for TurboWarp: combines OpenAI Realtime, browser speech, named functions as tools, and a forced coffee break.",
   "author": {
     "name": "Hiroya Kubo",
@@ -84,8 +84,8 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@kubohiroya/turbowarp-named-functions": ">=0.6.2 <0.20.0",
-    "@kubohiroya/turbowarp-openai-realtime-api": "^0.7.4",
+    "@kubohiroya/turbowarp-named-functions": ">=0.6.2 <0.26.0",
+    "@kubohiroya/turbowarp-openai-realtime-api": "^0.7.5",
     "@kubohiroya/turbowarp-web-speech": "^0.6.1"
   },
   "gitHead": "3155ef2da9dd3b041a053748c92d34306207d802",

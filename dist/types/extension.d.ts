@@ -1,4 +1,4 @@
-import { type BlockUtilityLike, type RuntimeLike } from '@kubohiroya/turbowarp-named-functions/composition';
+import { type BlockUtilityLike, type RuntimeLike, type RuntimeThread } from '@kubohiroya/turbowarp-named-functions/composition';
 import { type VoiceChatCompositionOptions } from './composition.js';
 export declare const DEFINE_FUNCTION_OPCODE: string;
 export declare const HATS: {
@@ -7,7 +7,13 @@ export declare const HATS: {
     readonly breakStarts: string;
     readonly breakEnds: string;
 };
-export type VoiceChatExtensionDependencies = Omit<VoiceChatCompositionOptions, 'functionHatOpcode'>;
+/** The VM runtime, with what this extension needs to start its own hats. */
+export type ExtensionRuntime = RuntimeLike & {
+    startHats(opcode: string): RuntimeThread[];
+};
+export type VoiceChatExtensionDependencies = Omit<VoiceChatCompositionOptions, 'functionHatOpcode' | 'runtime'> & {
+    runtime: ExtensionRuntime;
+};
 type Args = Record<string, unknown>;
 type Util = BlockUtilityLike & {
     stopThisScript?: () => void;
@@ -18,9 +24,7 @@ export declare class VoiceChatExtension implements TurboWarpExtension {
     private fixedEditorsDispose;
     private lastErrorMessage;
     private readonly voice;
-    constructor(deps: VoiceChatExtensionDependencies & {
-        runtime: RuntimeLike;
-    });
+    constructor(deps: VoiceChatExtensionDependencies);
     getInfo(): Record<string, unknown>;
     configureRelay(args: Args): void;
     pairRelay(args: Args): Promise<void>;
