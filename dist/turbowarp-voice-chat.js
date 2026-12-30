@@ -3,6 +3,9 @@
 // Description: Voice chat with an AI: OpenAI Realtime or browser speech, tools from blocks, and forced coffee breaks.
 // By: Hiroya Kubo
 // License: MPL-2.0
+// Version: 0.6.6
+// Package: @kubohiroya/turbowarp-voice-chat
+// Repository: https://github.com/kubohiroya/turbowarp-voice-chat
 
 (function (Scratch) {
   'use strict';
