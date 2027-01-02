@@ -45,16 +45,12 @@ export interface VoiceChatComposition {
   release(): void;
 }
 
-/** The AI waits for the result of a function it calls, so a function that never returns must fail. */
-const FUNCTION_TIMEOUT_MS = 30_000;
-
 export function createVoiceChat(options: VoiceChatCompositionOptions): VoiceChatComposition {
   const functions =
     options.functions ??
     createNamedFunctions({
       runtime: options.runtime,
-      functionHatOpcode: options.functionHatOpcode,
-      timeoutMs: FUNCTION_TIMEOUT_MS
+      functionHatOpcode: options.functionHatOpcode
     });
   const realtime =
     options.realtime ??

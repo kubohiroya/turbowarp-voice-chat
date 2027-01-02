@@ -70,7 +70,7 @@ describe('VoiceChatExtension', () => {
     }
   });
 
-  it('tells the AI that a function timed out after 30 seconds', async () => {
+  it('waits for a function that takes long, without a time limit', async () => {
     const {extension, runtime, transport} = setup();
     await extension.pairRelay({CODE: '12345678'});
     extension.setSpeechInput({INPUT: 'browser'});
@@ -83,11 +83,14 @@ describe('VoiceChatExtension', () => {
         response: {output: [{type: 'function_call', name: 'get_score', call_id: 'c1', arguments: '{}'}]}
       });
       const answers = () => transport.sent.filter((event) => event.type === 'conversation.item.create');
-      await vi.advanceTimersByTimeAsync(29_999);
+      await vi.advanceTimersByTimeAsync(10 * 60_000);
       expect(runtime.startedScripts).toHaveLength(1);
       expect(answers()).toEqual([]);
-      await vi.advanceTimersByTimeAsync(1);
-      expect((answers()[0]?.item as {output: string}).output).toContain('timed out');
+      const thread = runtime.startedScripts[0]!;
+      runtime.endThread(thread);
+      runtime.step();
+      await vi.advanceTimersByTimeAsync(0);
+      expect((answers()[0]?.item as {output: string}).output).toBe('null');
     } finally {
       vi.useRealTimers();
     }
