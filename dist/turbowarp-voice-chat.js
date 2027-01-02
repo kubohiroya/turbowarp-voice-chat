@@ -3,7 +3,7 @@
 // Description: Voice chat with an AI: OpenAI Realtime or browser speech, tools from blocks, and forced coffee breaks.
 // By: Hiroya Kubo
 // License: MPL-2.0
-// Version: 0.6.9
+// Version: 0.6.10
 // Package: @kubohiroya/turbowarp-voice-chat
 // Repository: https://github.com/kubohiroya/turbowarp-voice-chat
 
@@ -340,7 +340,7 @@ var editors = createFixedInputOwnerEditors({
 editors.options;
 var registerFixedInputEditors = editors.register;
 //#endregion
-//#region node_modules/.pnpm/@kubohiroya+turbowarp-named-functions@0.32.0/node_modules/@kubohiroya/turbowarp-named-functions/dist/composition.js
+//#region node_modules/.pnpm/@kubohiroya+turbowarp-named-functions@0.35.0/node_modules/@kubohiroya/turbowarp-named-functions/dist/composition.js
 var KEY = /^([0-9a-f]{32}):(.*)$/su;
 var isFunctionId = (value) => typeof value === "string" && /^[0-9a-f]{32}$/u.test(value);
 /** How to name a function where one is called: by its id when it has one. */
@@ -645,15 +645,23 @@ function readFunctionRef(value) {
 	};
 }
 function readCaptured(value) {
-	const { args, item, scope } = asRecord$1$1(value) ?? {};
+	const { args, item, awaited, scope } = asRecord$1$1(value) ?? {};
 	const named = asRecord$1$1(args);
 	const variables = asRecord$1$1(scope);
 	const loop = Array.isArray(item) && typeof item[1] === "number" ? [item[0], item[1]] : void 0;
-	return named || loop || variables ? {
+	const settled = readAwaited(awaited);
+	return named || loop || settled || variables ? {
 		...named ? { args: named } : {},
 		...loop ? { item: loop } : {},
+		...settled ? { awaited: settled } : {},
 		...variables ? { scope: variables } : {}
 	} : void 0;
+}
+function readAwaited(value) {
+	const record = asRecord$1$1(value);
+	if (!record) return void 0;
+	if (typeof record.error === "string") return { error: record.error };
+	return Object.hasOwn(record, "value") ? { value: record.value } : void 0;
 }
 /** As `resolveFunction`, for a reference: it never finds another sprite's function of the same name. */
 function resolveFunctionRef(functions, ref, caller) {
@@ -1598,6 +1606,21 @@ var FunctionDispatcher = class {
 		if (!invocation) throw new Error("return can only be used inside a running function.");
 		this.settleWithValue(invocation, value);
 	}
+	/** The script that waits for the function that this thread runs. */
+	callerOf(thread) {
+		return this.byThread.get(thread)?.blockedCaller;
+	}
+	/** Ends the script with an error, which its call reports. False when no call waits for it. */
+	failFrom(thread, error) {
+		const invocation = this.byThread.get(thread);
+		if (invocation) this.settle(invocation, error);
+		if (!thread.isKilled) this.runtime._stopThread?.(thread);
+		return invocation !== void 0;
+	}
+	/** Lets a function go on in this frame, which does so as soon as its thread is no longer waiting. */
+	wake(thread) {
+		this.wakeCaller(thread);
+	}
 	cancelAll(reason) {
 		this.nextFrame = [];
 		for (const invocation of [...this.running]) this.settle(invocation, new CallFailure("CANCELLED", reason));
@@ -1683,7 +1706,7 @@ var FunctionDispatcher = class {
 		}
 	}
 	/** Lets the function that waited for this call go on, unless it is drawn frame by frame. */
-	wakeCaller({ waitingCaller }) {
+	wakeCaller(waitingCaller) {
 		if (!this.port || !waitingCaller || this.byThread.get(waitingCaller)?.runMode !== "instant") return;
 		if (waitingCaller.status === RUNNING) return;
 		this.resumable.push(waitingCaller);
@@ -1782,7 +1805,7 @@ var FunctionDispatcher = class {
 			};
 			invocation.resolve(value);
 		}
-		this.wakeCaller(invocation);
+		this.wakeCaller(invocation.waitingCaller);
 	}
 	settleWithValue(invocation, value) {
 		if (invocation.returnSchema !== void 0) {
@@ -2004,6 +2027,15 @@ var NamedFunctionsImpl = class {
 	}
 	returnFrom(thread, value) {
 		this.dispatcher.returnFrom(thread, value);
+	}
+	callerOf(thread) {
+		return this.dispatcher.callerOf(thread);
+	}
+	failFrom(thread, error) {
+		return this.dispatcher.failFrom(thread, error);
+	}
+	wake(thread) {
+		this.dispatcher.wake(thread);
 	}
 	cancelAll(reason) {
 		this.dispatcher.cancelAll(reason);
@@ -2520,7 +2552,7 @@ var block_definitions_default = {
 	}
 };
 //#endregion
-//#region node_modules/.pnpm/@kubohiroya+turbowarp-openai-realtime-api@0.7.9/node_modules/@kubohiroya/turbowarp-openai-realtime-api/dist/composition.js
+//#region node_modules/.pnpm/@kubohiroya+turbowarp-openai-realtime-api@0.7.11/node_modules/@kubohiroya/turbowarp-openai-realtime-api/dist/composition.js
 /**
 * Conversation logic over a transport: sending user text, collecting assistant output, and
 * answering function calls with `function_call_output` followed by one `response.create`.
@@ -3010,8 +3042,6 @@ var DEFAULT_RELAY_ENDPOINT = "http://127.0.0.1:8787";
 function createRealtimeComposition(options) {
 	return new Composition(options);
 }
-/** The model waits for the result of a function it calls, so a function that never returns must fail. */
-var FUNCTION_TIMEOUT_MS = 3e4;
 var Composition = class {
 	constructor(options) {
 		this.options = options;
@@ -3033,8 +3063,7 @@ var Composition = class {
 		this.ownsFunctions = options.functions === void 0;
 		this.namedFunctions = options.functions ?? createNamedFunctions({
 			runtime: options.runtime,
-			functionHatOpcode: options.functionHatOpcode,
-			timeoutMs: FUNCTION_TIMEOUT_MS
+			functionHatOpcode: options.functionHatOpcode
 		});
 		this.session = new RealtimeSession({
 			callFunction: (name, args) => this.namedFunctions.call(name, args, { exportedOnly: true }),
