@@ -3,7 +3,7 @@
 // Description: Voice chat with an AI: OpenAI Realtime or browser speech, tools from blocks, and forced coffee breaks.
 // By: Hiroya Kubo
 // License: MPL-2.0
-// Version: 0.6.10
+// Version: 0.6.11
 // Package: @kubohiroya/turbowarp-voice-chat
 // Repository: https://github.com/kubohiroya/turbowarp-voice-chat
 
@@ -22,6 +22,18 @@ var extensionConfig = {
 	docsURI: "https://kubohiroya.github.io/turbowarp-voice-chat/",
 	blockIconURI: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZD0iTTYgOGgyNGE0IDQgMCAwIDEgNCA0djEyYTQgNCAwIDAgMS00IDRIMTZsLTcgNnYtNkg2YTQgNCAwIDAgMS00LTRWMTJhNCA0IDAgMCAxIDQtNHoiIGZpbGw9IiMxMEEzN0YiLz48cGF0aCBkPSJNNDIgMThoLTR2MTBhNiA2IDAgMCAxLTYgNkgyMHYyYTQgNCAwIDAgMCA0IDRoMTBsNiA1di01aDJhNCA0IDAgMCAwIDQtNFYyMmE0IDQgMCAwIDAtNC00eiIgZmlsbD0iI0YyOUMzOCIvPjxwYXRoIGQ9Ik0xMSAxOGgxNE0xMSAyM2g5IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"
 };
+//#endregion
+//#region node_modules/.pnpm/@kubohiroya+turbowarp-runtime-adapter@0.8.4/node_modules/@kubohiroya/turbowarp-runtime-adapter/dist/ports.js
+var ERRORS_PORT = Symbol.for("@kubohiroya/turbowarp-named-functions/errors/v1");
+/**
+* Whether the `try` block of Named Functions 0.36.0 or later would catch an error of a block that this thread runs now.
+* An extension that keeps its failures for a block such as `last error` throws the error instead, or rejects its
+* promise, when this is true. Ask when the block fails: after a wait, the script can have left the `try`.
+*/
+function catchesErrors(runtime, thread) {
+	const port = runtime && Reflect.get(runtime, ERRORS_PORT);
+	return thread !== void 0 && port?.catches?.(thread) === true;
+}
 //#endregion
 //#region node_modules/.pnpm/@kubohiroya+turbowarp-extension-data-editor@0.13.8_react@18.3.1/node_modules/@kubohiroya/turbowarp-extension-data-editor/dist/fixed-input-schema.js
 var numberToken = /^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$/u;
@@ -340,7 +352,7 @@ var editors = createFixedInputOwnerEditors({
 editors.options;
 var registerFixedInputEditors = editors.register;
 //#endregion
-//#region node_modules/.pnpm/@kubohiroya+turbowarp-named-functions@0.35.0/node_modules/@kubohiroya/turbowarp-named-functions/dist/composition.js
+//#region node_modules/.pnpm/@kubohiroya+turbowarp-named-functions@0.36.0/node_modules/@kubohiroya/turbowarp-named-functions/dist/composition.js
 var KEY = /^([0-9a-f]{32}):(.*)$/su;
 var isFunctionId = (value) => typeof value === "string" && /^[0-9a-f]{32}$/u.test(value);
 /** How to name a function where one is called: by its id when it has one. */
@@ -2473,8 +2485,8 @@ var block_definitions_default = {
 			"opcode": "lastError",
 			"blockType": "REPORTER",
 			"text": "last voice chat error",
-			"description": "Reports the most recent error, or an empty string.",
-			"descriptionJa": "直近のエラーを返します。エラーがなければ空文字列を返します。",
+			"description": "Reports the most recent error, or an empty string. In `try` of Named Functions, a block that fails goes to `if it fails` instead.",
+			"descriptionJa": "直近のエラーを返します。エラーがなければ空文字列を返します。Named Functionsの`try`の中では、ブロックの失敗はここに残らず、`失敗したら`の側へ進みます。",
 			"arguments": {}
 		}
 	],
@@ -2552,7 +2564,7 @@ var block_definitions_default = {
 	}
 };
 //#endregion
-//#region node_modules/.pnpm/@kubohiroya+turbowarp-openai-realtime-api@0.7.11/node_modules/@kubohiroya/turbowarp-openai-realtime-api/dist/composition.js
+//#region node_modules/.pnpm/@kubohiroya+turbowarp-openai-realtime-api@0.7.12/node_modules/@kubohiroya/turbowarp-openai-realtime-api/dist/composition.js
 /**
 * Conversation logic over a transport: sending user text, collecting assistant output, and
 * answering function calls with `function_call_output` followed by one `response.create`.
@@ -3220,7 +3232,7 @@ var Composition = class {
 	}
 };
 //#endregion
-//#region node_modules/.pnpm/@kubohiroya+turbowarp-web-speech@0.6.1/node_modules/@kubohiroya/turbowarp-web-speech/dist/composition.js
+//#region node_modules/.pnpm/@kubohiroya+turbowarp-web-speech@0.6.5/node_modules/@kubohiroya/turbowarp-web-speech/dist/composition.js
 /** Errors after which restarting in continuous mode would only loop. */
 var FATAL_ERRORS = /* @__PURE__ */ new Set([
 	"not-allowed",
@@ -3944,20 +3956,20 @@ var VoiceChatExtension = class {
 		this.fixedEditorsDispose ?? (this.fixedEditorsDispose = registerFixedInputEditors(Scratch, this.fixedEditorRuntime, info.blocks));
 		return info;
 	}
-	configureRelay(args) {
-		this.record(() => this.voice.realtime.configureRelay(text(args.ENDPOINT)));
+	configureRelay(args, util) {
+		this.record(util, () => this.voice.realtime.configureRelay(text(args.ENDPOINT)));
 	}
-	pairRelay(args) {
-		return this.recordAsync(() => this.voice.realtime.pairRelay(text(args.CODE)));
+	pairRelay(args, util) {
+		return this.recordAsync(util, () => this.voice.realtime.pairRelay(text(args.CODE)));
 	}
 	isRelayPaired() {
 		return this.voice.realtime.isRelayPaired();
 	}
-	setModel(args) {
-		this.record(() => this.voice.realtime.setModel(text(args.MODEL)));
+	setModel(args, util) {
+		this.record(util, () => this.voice.realtime.setModel(text(args.MODEL)));
 	}
-	setInstructions(args) {
-		this.record(() => this.voice.realtime.setInstructions(text(args.TEXT)));
+	setInstructions(args, util) {
+		this.record(util, () => this.voice.realtime.setInstructions(text(args.TEXT)));
 	}
 	setSpeechInput(args) {
 		const input = text(args.INPUT) === "browser" ? "browser" : "realtime";
@@ -3968,21 +3980,21 @@ var VoiceChatExtension = class {
 		const output = value === "browser" || value === "text" ? value : "realtime";
 		this.voice.chat.setOutput(output);
 	}
-	setLanguage(args) {
-		this.record(() => {
+	setLanguage(args, util) {
+		this.record(util, () => {
 			const lang = text(args.LANG);
 			this.voice.speech.setRecognitionLanguage(lang);
 			this.voice.speech.configureSpeech({ lang });
 		});
 	}
-	setRealtimeVoice(args) {
-		this.record(() => this.voice.realtime.setVoice(text(args.VOICE)));
+	setRealtimeVoice(args, util) {
+		this.record(util, () => this.voice.realtime.setVoice(text(args.VOICE)));
 	}
 	setAllowInterruptions(args) {
 		this.voice.chat.setAllowInterruptions(text(args.ONOFF) === "on");
 	}
-	setCoffeeBreak(args) {
-		this.record(() => this.voice.chat.setCoffeeBreak({
+	setCoffeeBreak(args, util) {
+		this.record(util, () => this.voice.chat.setCoffeeBreak({
 			talkSeconds: Scratch.Cast.toNumber(args.TALK) * 60,
 			breakSeconds: Scratch.Cast.toNumber(args.BREAK) * 60,
 			autoResume: text(args.AFTER) !== "stop"
@@ -4006,8 +4018,8 @@ var VoiceChatExtension = class {
 	breakSecondsLeft() {
 		return this.voice.chat.breakSecondsLeft();
 	}
-	startConversation() {
-		return this.recordAsync(() => this.voice.chat.start());
+	startConversation(_args, util) {
+		return this.recordAsync(util, () => this.voice.chat.start());
 	}
 	endConversation() {
 		this.voice.chat.end();
@@ -4018,8 +4030,8 @@ var VoiceChatExtension = class {
 	conversationStatus() {
 		return this.voice.chat.status;
 	}
-	sendText(args) {
-		this.record(() => this.voice.chat.sendText(text(args.TEXT)));
+	sendText(args, util) {
+		this.record(util, () => this.voice.chat.sendText(text(args.TEXT)));
 	}
 	whenUserSays() {
 		return true;
@@ -4040,7 +4052,7 @@ var VoiceChatExtension = class {
 		try {
 			return toScratchValue(readArgumentPath(this.voice.functions.argumentsFor(util?.thread), text(args.PATH)));
 		} catch (error) {
-			this.lastErrorMessage = messageOf(error);
+			this.failed(util, error);
 			return "";
 		}
 	}
@@ -4048,7 +4060,7 @@ var VoiceChatExtension = class {
 		try {
 			return JSON.stringify(this.voice.functions.argumentsFor(util?.thread) ?? null);
 		} catch (error) {
-			this.lastErrorMessage = messageOf(error);
+			this.failed(util, error);
 			return "";
 		}
 	}
@@ -4057,7 +4069,7 @@ var VoiceChatExtension = class {
 			this.voice.functions.returnFrom(util?.thread, parseJsonOrText(text(args.VALUE)));
 			util?.stopThisScript?.();
 		} catch (error) {
-			this.lastErrorMessage = messageOf(error);
+			this.failed(util, error);
 		}
 	}
 	usageValue(args) {
@@ -4070,21 +4082,26 @@ var VoiceChatExtension = class {
 	lastError() {
 		return this.lastErrorMessage;
 	}
-	record(action) {
+	record(util, action) {
 		try {
 			action();
 			this.lastErrorMessage = "";
 		} catch (error) {
-			this.lastErrorMessage = messageOf(error);
+			this.failed(util, error);
 		}
 	}
-	async recordAsync(action) {
+	async recordAsync(util, action) {
 		try {
 			await action();
 			this.lastErrorMessage = "";
 		} catch (error) {
-			this.lastErrorMessage = messageOf(error);
+			this.failed(util, error);
 		}
+	}
+	/** In the `try` of Named Functions the error goes there, and is not kept here. */
+	failed(util, error) {
+		if (catchesErrors(this.fixedEditorRuntime, util?.thread)) throw error;
+		this.lastErrorMessage = messageOf(error);
 	}
 	toScratchBlock(block) {
 		const scratchBlock = {

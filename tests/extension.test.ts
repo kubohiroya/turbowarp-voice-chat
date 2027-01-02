@@ -176,4 +176,14 @@ describe('VoiceChatExtension', () => {
     extension.sendText({TEXT: 'hi'});
     expect(extension.lastError()).toContain('Start the conversation first');
   });
+
+  it('leaves an error to the try of Named Functions', async () => {
+    const {extension, runtime} = setup();
+    const util = {thread: runtime.spawnThread()};
+    Object.assign(runtime, {[Symbol.for('@kubohiroya/turbowarp-named-functions/errors/v1')]: {catches: (thread: object) => thread === util.thread}});
+    expect(() => extension.configureRelay({ENDPOINT: 'https://example.com'}, util)).toThrow('loopback');
+    await expect(extension.startConversation({}, util)).rejects.toThrow();
+    expect(() => extension.functionArgument({PATH: 'x'}, util)).toThrow('inside a running function');
+    expect(extension.lastError()).toBe('');
+  });
 });
