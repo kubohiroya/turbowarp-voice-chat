@@ -26,28 +26,28 @@ export declare class VoiceChatExtension implements TurboWarpExtension {
     private readonly voice;
     constructor(deps: VoiceChatExtensionDependencies);
     getInfo(): Record<string, unknown>;
-    configureRelay(args: Args): void;
-    pairRelay(args: Args): Promise<void>;
+    configureRelay(args: Args, util?: Util): void;
+    pairRelay(args: Args, util?: Util): Promise<void>;
     isRelayPaired(): boolean;
-    setModel(args: Args): void;
-    setInstructions(args: Args): void;
+    setModel(args: Args, util?: Util): void;
+    setInstructions(args: Args, util?: Util): void;
     setSpeechInput(args: Args): void;
     setSpeechOutput(args: Args): void;
-    setLanguage(args: Args): void;
-    setRealtimeVoice(args: Args): void;
+    setLanguage(args: Args, util?: Util): void;
+    setRealtimeVoice(args: Args, util?: Util): void;
     setAllowInterruptions(args: Args): void;
-    setCoffeeBreak(args: Args): void;
+    setCoffeeBreak(args: Args, util?: Util): void;
     takeBreakNow(): void;
     endBreakNow(): void;
     whenBreakStarts(): boolean;
     whenBreakEnds(): boolean;
     isOnBreak(): boolean;
     breakSecondsLeft(): number;
-    startConversation(): Promise<void>;
+    startConversation(_args?: Args, util?: Util): Promise<void>;
     endConversation(): void;
     isActive(): boolean;
     conversationStatus(): string;
-    sendText(args: Args): void;
+    sendText(args: Args, util?: Util): void;
     whenUserSays(): boolean;
     userSaid(): string;
     whenAiReplies(): boolean;
@@ -61,6 +61,8 @@ export declare class VoiceChatExtension implements TurboWarpExtension {
     lastError(): string;
     private record;
     private recordAsync;
+    /** In the `try` of Named Functions the error goes there, and is not kept here. */
+    private failed;
     private toScratchBlock;
 }
 export {};

@@ -1,3 +1,4 @@
+import {catchesErrors} from '@kubohiroya/turbowarp-runtime-adapter/ports';
 import {registerFixedInputEditors} from './fixed-input-editors.js';
 import {
   parseJsonOrText,
@@ -111,24 +112,24 @@ export class VoiceChatExtension implements TurboWarpExtension {
 
   // ---- setup --------------------------------------------------------------------------------
 
-  public configureRelay(args: Args): void {
-    this.record(() => this.voice.realtime.configureRelay(text(args.ENDPOINT)));
+  public configureRelay(args: Args, util?: Util): void {
+    this.record(util, () => this.voice.realtime.configureRelay(text(args.ENDPOINT)));
   }
 
-  public pairRelay(args: Args): Promise<void> {
-    return this.recordAsync(() => this.voice.realtime.pairRelay(text(args.CODE)));
+  public pairRelay(args: Args, util?: Util): Promise<void> {
+    return this.recordAsync(util, () => this.voice.realtime.pairRelay(text(args.CODE)));
   }
 
   public isRelayPaired(): boolean {
     return this.voice.realtime.isRelayPaired();
   }
 
-  public setModel(args: Args): void {
-    this.record(() => this.voice.realtime.setModel(text(args.MODEL)));
+  public setModel(args: Args, util?: Util): void {
+    this.record(util, () => this.voice.realtime.setModel(text(args.MODEL)));
   }
 
-  public setInstructions(args: Args): void {
-    this.record(() => this.voice.realtime.setInstructions(text(args.TEXT)));
+  public setInstructions(args: Args, util?: Util): void {
+    this.record(util, () => this.voice.realtime.setInstructions(text(args.TEXT)));
   }
 
   public setSpeechInput(args: Args): void {
@@ -142,16 +143,16 @@ export class VoiceChatExtension implements TurboWarpExtension {
     this.voice.chat.setOutput(output);
   }
 
-  public setLanguage(args: Args): void {
-    this.record(() => {
+  public setLanguage(args: Args, util?: Util): void {
+    this.record(util, () => {
       const lang = text(args.LANG);
       this.voice.speech.setRecognitionLanguage(lang);
       this.voice.speech.configureSpeech({lang});
     });
   }
 
-  public setRealtimeVoice(args: Args): void {
-    this.record(() => this.voice.realtime.setVoice(text(args.VOICE)));
+  public setRealtimeVoice(args: Args, util?: Util): void {
+    this.record(util, () => this.voice.realtime.setVoice(text(args.VOICE)));
   }
 
   public setAllowInterruptions(args: Args): void {
@@ -160,8 +161,8 @@ export class VoiceChatExtension implements TurboWarpExtension {
 
   // ---- coffee break -------------------------------------------------------------------------
 
-  public setCoffeeBreak(args: Args): void {
-    this.record(() =>
+  public setCoffeeBreak(args: Args, util?: Util): void {
+    this.record(util, () =>
       this.voice.chat.setCoffeeBreak({
         talkSeconds: Scratch.Cast.toNumber(args.TALK) * 60,
         breakSeconds: Scratch.Cast.toNumber(args.BREAK) * 60,
@@ -196,8 +197,8 @@ export class VoiceChatExtension implements TurboWarpExtension {
 
   // ---- conversation -------------------------------------------------------------------------
 
-  public startConversation(): Promise<void> {
-    return this.recordAsync(() => this.voice.chat.start());
+  public startConversation(_args?: Args, util?: Util): Promise<void> {
+    return this.recordAsync(util, () => this.voice.chat.start());
   }
 
   public endConversation(): void {
@@ -212,8 +213,8 @@ export class VoiceChatExtension implements TurboWarpExtension {
     return this.voice.chat.status;
   }
 
-  public sendText(args: Args): void {
-    this.record(() => this.voice.chat.sendText(text(args.TEXT)));
+  public sendText(args: Args, util?: Util): void {
+    this.record(util, () => this.voice.chat.sendText(text(args.TEXT)));
   }
 
   public whenUserSays(): boolean {
@@ -242,7 +243,7 @@ export class VoiceChatExtension implements TurboWarpExtension {
     try {
       return toScratchValue(readArgumentPath(this.voice.functions.argumentsFor(util?.thread), text(args.PATH)));
     } catch (error) {
-      this.lastErrorMessage = messageOf(error);
+      this.failed(util, error);
       return '';
     }
   }
@@ -251,7 +252,7 @@ export class VoiceChatExtension implements TurboWarpExtension {
     try {
       return JSON.stringify(this.voice.functions.argumentsFor(util?.thread) ?? null);
     } catch (error) {
-      this.lastErrorMessage = messageOf(error);
+      this.failed(util, error);
       return '';
     }
   }
@@ -261,7 +262,7 @@ export class VoiceChatExtension implements TurboWarpExtension {
       this.voice.functions.returnFrom(util?.thread, parseJsonOrText(text(args.VALUE)));
       util?.stopThisScript?.();
     } catch (error) {
-      this.lastErrorMessage = messageOf(error);
+      this.failed(util, error);
     }
   }
 
@@ -282,22 +283,28 @@ export class VoiceChatExtension implements TurboWarpExtension {
 
   // ---- internals ----------------------------------------------------------------------------
 
-  private record(action: () => void): void {
+  private record(util: Util | undefined, action: () => void): void {
     try {
       action();
       this.lastErrorMessage = '';
     } catch (error) {
-      this.lastErrorMessage = messageOf(error);
+      this.failed(util, error);
     }
   }
 
-  private async recordAsync(action: () => Promise<void>): Promise<void> {
+  private async recordAsync(util: Util | undefined, action: () => Promise<void>): Promise<void> {
     try {
       await action();
       this.lastErrorMessage = '';
     } catch (error) {
-      this.lastErrorMessage = messageOf(error);
+      this.failed(util, error);
     }
+  }
+
+  /** In the `try` of Named Functions the error goes there, and is not kept here. */
+  private failed(util: Util | undefined, error: unknown): void {
+    if (catchesErrors(this.fixedEditorRuntime as object | undefined, util?.thread)) throw error;
+    this.lastErrorMessage = messageOf(error);
   }
 
   private toScratchBlock(block: BlockDefinition): Record<string, unknown> {

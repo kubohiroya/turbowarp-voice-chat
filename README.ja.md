@@ -71,7 +71,7 @@ AIと声で会話するためのTurboWarp機能拡張です。OpenAI Realtime AP
 npm packageとして使う場合は、検証済みのversionをexact pinします。
 
 ```bash
-pnpm add --save-exact @kubohiroya/turbowarp-voice-chat@0.6.10
+pnpm add --save-exact @kubohiroya/turbowarp-voice-chat@0.6.11
 ```
 
 ## 上流の機能拡張との関係
@@ -131,7 +131,7 @@ API manifestを明示的に有効にすると、更新時にfileを置き換え�
 ネットワークを使わずに検証します。新しいexact versionをインストールしたら、pinを更新してビルドし直します。
 
 ```bash
-pnpm add --save-exact @kubohiroya/turbowarp-voice-chat@0.6.10
+pnpm add --save-exact @kubohiroya/turbowarp-voice-chat@0.6.11
 sb3-toolchain extensions update app kubohiroyavoicechat --yes
 sb3-toolchain check app
 sb3-toolchain build app --output dist/project.sb3
@@ -487,7 +487,7 @@ idle、connecting、listening、thinking、speaking、breakのいずれかを返
 
 ### `last voice chat error`
 
-直近のエラーを返します。エラーがなければ空文字列を返します。
+直近のエラーを返します。エラーがなければ空文字列を返します。Named Functionsの`try`の中では、ブロックの失敗はここに残らず、`失敗したら`の側へ進みます。
 
 | 項目 | 値 |
 |---|---|

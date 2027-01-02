@@ -365,8 +365,8 @@
       "opcode": "lastError",
       "blockType": "REPORTER",
       "text": "last voice chat error",
-      "description": "Reports the most recent error, or an empty string.",
-      "descriptionJa": "直近のエラーを返します。エラーがなければ空文字列を返します。",
+      "description": "Reports the most recent error, or an empty string. In `try` of Named Functions, a block that fails goes to `if it fails` instead.",
+      "descriptionJa": "直近のエラーを返します。エラーがなければ空文字列を返します。Named Functionsの`try`の中では、ブロックの失敗はここに残らず、`失敗したら`の側へ進みます。",
       "arguments": {}
     }
   ],
