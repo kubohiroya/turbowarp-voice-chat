@@ -189,8 +189,8 @@ importers:
         specifier: '>=0.30.0 <0.36.0'
         version: 0.35.0
       '@kubohiroya/turbowarp-openai-realtime-api':
-        specifier: ^0.7.9
-        version: 0.7.9
+        specifier: ^0.7.11
+        version: 0.7.11
       '@kubohiroya/turbowarp-web-speech':
         specifier: ^0.6.1
         version: 0.6.1
@@ -296,9 +296,6 @@ packages:
     resolution: {integrity: sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==}
     engines: {node: '>=6.0.0'}
 
-  '@jridgewell/sourcemap-codec@1.5.5':
-    resolution: {integrity: sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og==}
-
   '@jridgewell/sourcemap-codec@1.6.0':
     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
 
@@ -326,21 +323,13 @@ packages:
     engines: {node: ^22.18.0 || >=24}
     hasBin: true
 
-  '@kubohiroya/turbowarp-named-functions@0.32.0':
-    resolution: {integrity: sha512-c2MtRgzy2lMRXEnU1JQgvcTBbIhYdLkM4AUikH89hTPrbzUiHGc50AznQEdih4CzWto2cjPC2wvBdeM85RaBwA==}
-    engines: {node: '>=24'}
-
   '@kubohiroya/turbowarp-named-functions@0.35.0':
     resolution: {integrity: sha512-ewiq1epe6cjbIOEWtDx0qD5Bh7LWO2TxlzjDD0ChVO6d/K71T3I+Yp8xLxiE2yVA2u4orCgRBQWbtKOv2Wed9g==}
     engines: {node: '>=24'}
 
-  '@kubohiroya/turbowarp-openai-realtime-api@0.7.9':
-    resolution: {integrity: sha512-xBQsoMdkCrCVN3oLFYUWJb+5R1t+czukP0qHAVOtsOHaq1vmehyJGARNarDR9MSSEKcJmqK2nDK/lZExAKxVsA==}
+  '@kubohiroya/turbowarp-openai-realtime-api@0.7.11':
+    resolution: {integrity: sha512-d6Dksu/889SPOSAwbu7/+QYKSYUGOHerCdkRMAFd85E05DYdoP2da+ZyiWYKFESH758h6rtQxai8C6FK04ko3w==}
     engines: {node: '>=24'}
-
-  '@kubohiroya/turbowarp-runtime-adapter@0.7.2':
-    resolution: {integrity: sha512-8jaiz7Pkz5WXWspd6VgNKF8+xF3WxFRFF0z4yHlARQIo88FY9jaepIvFxYWmFRmXIMKPUdSg/RuCtDJDDaOiNw==}
-    engines: {node: ^22.18.0 || >=24}
 
   '@kubohiroya/turbowarp-runtime-adapter@0.8.1':
     resolution: {integrity: sha512-JEsJ9DapmIuTQ//f0pw8CQl6yIdd0Oq2NFgy99d6UClPNj/siRsxoBvDT5coQd7QFzjgAu/LzIxAlOJOtpDhoA==}
@@ -946,9 +935,6 @@ packages:
     resolution: {integrity: sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==}
     hasBin: true
 
-  magic-string@1.2.3:
-    resolution: {integrity: sha512-Bpb0W2TbLKOZ7vJnOUnVRGq3WL2p+ISV29M6hYPL1AFCpyKZpdr5ytiXoTSSxRVhg8YW7f65+6gbG8WG6PCa/g==}
-
   magic-string@1.4.5:
     resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
 
@@ -1013,10 +999,6 @@ packages:
 
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
-
-  picomatch@4.0.5:
-    resolution: {integrity: sha512-RvwwcruNjI1ncT5xRakeyS9Lf8lcItv34KD+aif+VH9kduAyfYBipGh12274xtenIPZ119/R9BdTBa8gAwSh0A==}
-    engines: {node: '>=12'}
 
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
@@ -1322,14 +1304,12 @@ snapshots:
 
   '@jridgewell/resolve-uri@3.1.2': {}
 
-  '@jridgewell/sourcemap-codec@1.5.5': {}
-
   '@jridgewell/sourcemap-codec@1.6.0': {}
 
   '@jridgewell/trace-mapping@0.3.31':
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
 
   '@kubohiroya/turbowarp-extension-data-editor@0.13.8(react@18.3.1)':
     dependencies:
@@ -1347,19 +1327,13 @@ snapshots:
 
   '@kubohiroya/turbowarp-extension-tools@0.2.0': {}
 
-  '@kubohiroya/turbowarp-named-functions@0.32.0':
-    dependencies:
-      '@kubohiroya/turbowarp-runtime-adapter': 0.7.2
-
   '@kubohiroya/turbowarp-named-functions@0.35.0':
     dependencies:
       '@kubohiroya/turbowarp-runtime-adapter': 0.8.1
 
-  '@kubohiroya/turbowarp-openai-realtime-api@0.7.9':
+  '@kubohiroya/turbowarp-openai-realtime-api@0.7.11':
     dependencies:
-      '@kubohiroya/turbowarp-named-functions': 0.32.0
-
-  '@kubohiroya/turbowarp-runtime-adapter@0.7.2': {}
+      '@kubohiroya/turbowarp-named-functions': 0.35.0
 
   '@kubohiroya/turbowarp-runtime-adapter@0.8.1': {}
 
@@ -1557,7 +1531,7 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.0.0
       estree-walker: 3.0.3
-      magic-string: 1.2.3
+      magic-string: 1.4.5
     optionalDependencies:
       vite: 8.2.2(@types/node@24.13.3)(jiti@2.7.0)(yaml@2.9.1)
 
@@ -1748,9 +1722,9 @@ snapshots:
 
   fast-uri@4.2.3: {}
 
-  fdir@6.5.0(picomatch@4.0.5):
+  fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
-      picomatch: 4.0.5
+      picomatch: 4.0.7
 
   file-entry-cache@8.0.0:
     dependencies:
@@ -1898,10 +1872,6 @@ snapshots:
     dependencies:
       js-tokens: 4.0.0
 
-  magic-string@1.2.3:
-    dependencies:
-      '@jridgewell/sourcemap-codec': 1.5.5
-
   magic-string@1.4.5:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -1954,8 +1924,6 @@ snapshots:
   path-key@3.1.1: {}
 
   picocolors@1.1.1: {}
-
-  picomatch@4.0.5: {}
 
   picomatch@4.0.7: {}
 
@@ -2036,8 +2004,8 @@ snapshots:
 
   tinyglobby@0.2.17:
     dependencies:
-      fdir: 6.5.0(picomatch@4.0.5)
-      picomatch: 4.0.5
+      fdir: 6.5.0(picomatch@4.0.7)
+      picomatch: 4.0.7
 
   ts-api-utils@2.5.0(typescript@5.9.3):
     dependencies:
@@ -2084,7 +2052,7 @@ snapshots:
   vite@8.2.2(@types/node@24.13.3)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
-      picomatch: 4.0.5
+      picomatch: 4.0.7
       postcss: 8.5.28
       rolldown: 1.2.7
       tinyglobby: 0.2.17
@@ -2101,7 +2069,7 @@ snapshots:
       chai: 6.2.2
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
-      magic-string: 1.2.3
+      magic-string: 1.4.5
       obug: 2.1.4
       picomatch: 4.0.7
       std-env: 4.2.0
