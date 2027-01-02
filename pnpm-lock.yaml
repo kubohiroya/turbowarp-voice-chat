@@ -186,11 +186,11 @@ importers:
   .:
     dependencies:
       '@kubohiroya/turbowarp-named-functions':
-        specifier: '>=0.6.2 <0.26.0'
-        version: 0.25.0
+        specifier: '>=0.30.0 <0.33.0'
+        version: 0.32.0
       '@kubohiroya/turbowarp-openai-realtime-api':
-        specifier: ^0.7.5
-        version: 0.7.5
+        specifier: ^0.7.9
+        version: 0.7.9
       '@kubohiroya/turbowarp-web-speech':
         specifier: ^0.6.1
         version: 0.6.1
@@ -482,17 +482,21 @@ packages:
     engines: {node: ^22.18.0 || >=24}
     hasBin: true
 
-  '@kubohiroya/turbowarp-named-functions@0.25.0':
-    resolution: {integrity: sha512-R0mddOgeJv14ANGMWoTbjlzl9VrKvpNEMOcvANYLsEYtfq6KP7bv5o/peEenDkMHcPS/327QtWFYvAVMxoMC9A==}
+  '@kubohiroya/turbowarp-named-functions@0.32.0':
+    resolution: {integrity: sha512-c2MtRgzy2lMRXEnU1JQgvcTBbIhYdLkM4AUikH89hTPrbzUiHGc50AznQEdih4CzWto2cjPC2wvBdeM85RaBwA==}
     engines: {node: '>=24'}
 
-  '@kubohiroya/turbowarp-openai-realtime-api@0.7.5':
-    resolution: {integrity: sha512-82TRsDEdFx8Z1PlPAYvhQvfSHWCVnbJh1uUiBobwBd/efnhcqaCVfe7p0lUwXeIAiE+PRnHFSubbHqYGAcWcdA==}
+  '@kubohiroya/turbowarp-openai-realtime-api@0.7.9':
+    resolution: {integrity: sha512-xBQsoMdkCrCVN3oLFYUWJb+5R1t+czukP0qHAVOtsOHaq1vmehyJGARNarDR9MSSEKcJmqK2nDK/lZExAKxVsA==}
     engines: {node: '>=24'}
 
   '@kubohiroya/turbowarp-web-speech@0.6.1':
     resolution: {integrity: sha512-ztPQLKLW6emONubyjCFiaQyBIX/0iBiqlnMqlZwtrUF35Dhnq/PiIwQzUTmpIhMkdewda3b1kA16P5Su5lmJ0A==}
     engines: {node: '>=24'}
+
+  '@kubohiroya/turbowarp-runtime-adapter@0.7.2':
+    resolution: {integrity: sha512-8jaiz7Pkz5WXWspd6VgNKF8+xF3WxFRFF0z4yHlARQIo88FY9jaepIvFxYWmFRmXIMKPUdSg/RuCtDJDDaOiNw==}
+    engines: {node: ^22.18.0 || >=24}
 
   '@kubohiroya/vite-plugin-turbowarp-extension@1.1.0':
     resolution: {integrity: sha512-9nW3psSGljSiMtdV2q8k2VvqMk2oJZ2yzZ4XifyocbMtCBRzmV8mg6m+1Z67RyPQ5WtG8ARHJymvVQIP892D8g==}
@@ -1574,11 +1578,15 @@ snapshots:
 
   '@kubohiroya/turbowarp-extension-tools@0.2.0': {}
 
-  '@kubohiroya/turbowarp-named-functions@0.25.0': {}
-
-  '@kubohiroya/turbowarp-openai-realtime-api@0.7.5':
+  '@kubohiroya/turbowarp-named-functions@0.32.0':
     dependencies:
-      '@kubohiroya/turbowarp-named-functions': 0.25.0
+      '@kubohiroya/turbowarp-runtime-adapter': 0.7.2
+
+  '@kubohiroya/turbowarp-runtime-adapter@0.7.2': {}
+
+  '@kubohiroya/turbowarp-openai-realtime-api@0.7.9':
+    dependencies:
+      '@kubohiroya/turbowarp-named-functions': 0.32.0
 
   '@kubohiroya/turbowarp-web-speech@0.6.1': {}
 
