@@ -3,7 +3,7 @@
 // Description: Voice chat with an AI: OpenAI Realtime or browser speech, tools from blocks, and forced coffee breaks.
 // By: Hiroya Kubo
 // License: MPL-2.0
-// Version: 0.6.8
+// Version: 0.6.9
 // Package: @kubohiroya/turbowarp-voice-chat
 // Repository: https://github.com/kubohiroya/turbowarp-voice-chat
 
@@ -3011,7 +3011,7 @@ function createRealtimeComposition(options) {
 	return new Composition(options);
 }
 /** The model waits for the result of a function it calls, so a function that never returns must fail. */
-var FUNCTION_TIMEOUT_MS$1 = 3e4;
+var FUNCTION_TIMEOUT_MS = 3e4;
 var Composition = class {
 	constructor(options) {
 		this.options = options;
@@ -3034,7 +3034,7 @@ var Composition = class {
 		this.namedFunctions = options.functions ?? createNamedFunctions({
 			runtime: options.runtime,
 			functionHatOpcode: options.functionHatOpcode,
-			timeoutMs: FUNCTION_TIMEOUT_MS$1
+			timeoutMs: FUNCTION_TIMEOUT_MS
 		});
 		this.session = new RealtimeSession({
 			callFunction: (name, args) => this.namedFunctions.call(name, args, { exportedOnly: true }),
@@ -3826,13 +3826,10 @@ function messageOf$1(error) {
 * Wires one shared set of named functions into the Realtime composition (as tools) and combines it
 * with Web Speech. Importing this module does not register a TurboWarp extension.
 */
-/** The AI waits for the result of a function it calls, so a function that never returns must fail. */
-var FUNCTION_TIMEOUT_MS = 3e4;
 function createVoiceChat(options) {
 	const functions = options.functions ?? createNamedFunctions({
 		runtime: options.runtime,
-		functionHatOpcode: options.functionHatOpcode,
-		timeoutMs: FUNCTION_TIMEOUT_MS
+		functionHatOpcode: options.functionHatOpcode
 	});
 	const realtime = options.realtime ?? createRealtimeComposition({
 		...options.realtimeOptions,
